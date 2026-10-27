@@ -12,7 +12,7 @@ end, { desc = "Save file silently" })
 -- Toggle linewise comment from insert mode using Ctrl+_ (or another key of your choice)
 vim.keymap.set("i", "<C-/>", function()
 	vim.cmd("normal gcc")
-    vim.cmd("normal o")
+    -- vim.cmd("normal o")
 end, { desc = "Toggle comment in insert mode", remap = true })
 
 vim.keymap.set("v", "ae", "<Esc>mvgg0vG", { desc="select whole file"})
