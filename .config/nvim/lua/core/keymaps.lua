@@ -1,5 +1,6 @@
 -- Keymaps
 
+vim.keymap.set("n", "<leader>b", "<C-W>w", { desc = "other window"})
 -- TODO move me
 vim.keymap.set("i", "<C-l>", "<C-x><C-l>", { desc = "line completion" })
 vim.keymap.set("i", "<C-b>", "<c-j>", { desc = "Insert new line" })
@@ -29,7 +30,7 @@ vim.keymap.set("n", "<leader>o", "<C-^>", { desc = "alternate buf" }) -- alterna
 
 vim.keymap.set("n", "<leader>ll", ":.lua<CR>")
 vim.keymap.set("n", "<leader>lz", ":Lazy<CR>")
-vim.keymap.set("n", "<leader>lf", ":! lua %<CR>")
+vim.keymap.set("n", "<leader>lf", ":! lua5.4 %<CR>")
 vim.keymap.set("n", "<leader>ls", ":source %<CR>")
 vim.keymap.set("v", "<leader>l", ":lua<CR>")
 
@@ -102,8 +103,8 @@ vim.keymap.set("i", "<C-h>", function()
 	vim.lsp.buf.signature_help()
 end, { desc = "LSP signature help", silent = true })
 
--- vim.keymap.set("n", "<C-k>", "<C-v>", { desc = "Visual block mode" })
--- vim.keymap.set({ "i", "c" }, "<C-k>", "<C-V>", { noremap = true, silent = true })
+vim.keymap.set("n", "<C-k>", "<C-v>", { desc = "Visual block mode" })
+vim.keymap.set({ "i", "c" }, "<C-k>", "<C-V>", { noremap = true, silent = true })
 
 -- ================= Yank / clipboard =================
 vim.keymap.set("n", "<leader>cd", 'gg"_dG', { desc = "Del all of file" })

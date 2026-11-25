@@ -1,9 +1,9 @@
 return {
   "jugarpeupv/rust-docs.nvim",
   dependencies = {
-    -- "nvim-telescope/telescope.nvim",
-    "folke/snacks.nvim",
+    -- Pick one:
+    "nvim-telescope/telescope.nvim",
+    -- or "folke/snacks.nvim",
   },
-  opts = {
-  },
+  opts = {},  -- uses defaults; see Configuration below
 }

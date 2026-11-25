@@ -74,7 +74,7 @@ return {
 		{
 			"<leader>j",
 			function()
-				Snacks.picker.grep({ hidden = true, ignored = true })
+				Snacks.picker.grep({ search = ".", live = false, hidden = true, ignored = false })
 			end,
 			desc = "Grep",
 		},
@@ -230,7 +230,7 @@ return {
 			desc = "Delete Buffer",
 		},
 		{
-			"<leader>cr",
+			"<leader>fr",
 			function()
 				Snacks.rename.rename_file()
 			end,
@@ -324,6 +324,13 @@ return {
 				} })
 			end,
 			desc = "Git Blame Line",
+		},
+		{
+			"<leader>tv",
+			function()
+				Snacks.terminal.toggle(nil, { win = { position = "right" } })
+			end,
+			desc = "snacks terminal vert",
 		},
 		{
 			"<leader>tt",
