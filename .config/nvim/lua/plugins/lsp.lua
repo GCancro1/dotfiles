@@ -105,9 +105,9 @@ return {
 				local map = function(keys, func, desc)
 					vim.keymap.set("n", keys, func, { buffer = args.buf, desc = desc })
 				end
-				map("gd", vim.lsp.buf.definition, "Go to definition")
-				map("gr", vim.lsp.buf.references, "Go to references")
-				map("gi", vim.lsp.buf.implementation, "Go to implementation")
+				map("gld", vim.lsp.buf.definition, "Go to definition")
+				map("glr", vim.lsp.buf.references, "Go to references")
+				map("gli", vim.lsp.buf.implementation, "Go to implementation")
 				map("K", vim.lsp.buf.hover, "Hover")
 				map("<leader>cA", vim.lsp.buf.code_action, "Code action")
 				map("<leader>rn", vim.lsp.buf.rename, "Rename")

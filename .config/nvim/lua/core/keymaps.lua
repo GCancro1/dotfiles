@@ -1,6 +1,9 @@
 -- Keymaps
 
-vim.keymap.set("n", "<leader>b", "<C-W>w", { desc = "other window"})
+vim.keymap.set("n", "]]", "]]zt", { desc = "]]zt" })
+vim.keymap.set("n", "[[", "[[zt", { desc = "]]zt" })
+
+vim.keymap.set("n", "<leader>b", "<C-W>w", { desc = "other window" })
 -- TODO move me
 vim.keymap.set("i", "<C-l>", "<C-x><C-l>", { desc = "line completion" })
 vim.keymap.set("i", "<C-b>", "<c-j>", { desc = "Insert new line" })
@@ -13,10 +16,10 @@ end, { desc = "Save file silently" })
 -- Toggle linewise comment from insert mode using Ctrl+_ (or another key of your choice)
 vim.keymap.set("i", "<C-/>", function()
 	vim.cmd("normal gcc")
-    -- vim.cmd("normal o")
+	-- vim.cmd("normal o")
 end, { desc = "Toggle comment in insert mode", remap = true })
 
-vim.keymap.set("v", "ae", "<Esc>mvgg0vG", { desc="select whole file"})
+vim.keymap.set("v", "ae", "<Esc>mvgg0VG", { desc = "select whole file" })
 -- TODO something to be done here
 -- vim.keymap.set("n", "<leader>y", [["_dy]])
 -- ================= Normal — core =================
@@ -52,7 +55,7 @@ vim.keymap.set("n", "<A-S-Down>", "5<C-w>-", { desc = "Shorter x5" })
 vim.keymap.set("n", "<A-S-Up>", "5<C-w>+", { desc = "Taller x5" })
 vim.keymap.set("n", "<A-S-Right>", "5<C-w>>", { desc = "Wider x5" })
 
-vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
+vim.keymap.set("t", "<Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 vim.keymap.set("t", "<A-Down>", "<C-\\><C-n><C-w>j", { desc = "Move bottom from terminal" })
 vim.keymap.set("t", "<A-Left>", "<C-\\><C-n><C-w>h", { desc = "Move left from terminal" })
 vim.keymap.set("t", "<A-Up>", "<C-\\><C-n><C-w>k", { desc = "Move top from terminal" })
