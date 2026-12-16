@@ -73,7 +73,14 @@ return {
 		sources = {
 			default = { "lazydev", "lsp", "path", "buffer", "snippets", "ripgrep" },
 			-- default = { "lsp", "path", "snippets", "buffer", "ripgrep" },
+			per_filetype = {
+				sql = { "lsp", "dadbod", "snippets", "buffer" },
+			},
 			providers = {
+				dadbod = {
+					name = "Dadbod",
+					module = "vim_dadbod_completion.blink",
+				},
 				lazydev = {
 					name = "LazyDev",
 					module = "lazydev.integrations.blink",
