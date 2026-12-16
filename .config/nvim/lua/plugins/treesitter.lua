@@ -11,6 +11,7 @@ return {
 		require("nvim-treesitter").install({
 			"bash",
 			"diff",
+			"sql",
 			"json",
 			"lua",
 			"luadoc",

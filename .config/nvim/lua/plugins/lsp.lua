@@ -68,6 +68,25 @@ return {
         })
         vim.lsp.enable("bashls")
 
+        vim.lsp.config("sqls", {
+          root_dir = function(bufnr, on_dir)
+            local fname = vim.api.nvim_buf_get_name(bufnr)
+            local root = vim.fs.root(fname, { ".sqlfluff", ".git" }) or vim.fs.dirname(fname)
+            on_dir(root)
+          end,
+          settings = {
+            sqls = {
+              connections = {
+                {
+                  driver = "postgresql",
+                  dataSourceName = "host=127.0.0.1 port=55432 user=dblab password=dblab dbname=dblab sslmode=disable",
+                },
+              },
+            },
+          },
+        })
+        vim.lsp.enable("sqls")
+
         -- FIXME original rust setup
 		-- Add this alongside your other LSP server configurations
 		-- vim.lsp.config("rust_analyzer", {

@@ -42,10 +42,19 @@ return {
 			lua = { "stylua" },
 			python = { "ruff_format" },
 			json = { "jq" },
+            sql = { "sql_formatter" },
             rust = { "rustfmt" },
 		},
 		formatters = {
 			jq = { command = "jq", args = { "." } }, -- jq pretty-prints via stdin
+			sql_formatter = {
+				args = function(_, ctx)
+					if ctx.filename:find("/sql/colstore/", 1, true) then
+						return { "-l", "duckdb" }
+					end
+					return { "-l", "postgresql" }
+				end,
+			},
 		},
         -- stylua = {
         --     prepend_args = { "--column-width", "100" },

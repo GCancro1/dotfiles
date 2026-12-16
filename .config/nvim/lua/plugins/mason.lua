@@ -6,8 +6,9 @@ return {
             "ruff",
             "stylua",
             "luacheck",
-            "lua_ls", 
-            "json_ls"
+            "lua-language-server",
+            "sqls",
+            "json-lsp"
         },
         automatic_enable = true,
     },
