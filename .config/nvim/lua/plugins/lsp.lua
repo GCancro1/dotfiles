@@ -62,6 +62,11 @@ return {
 				json = { validate = { enable = true } },
 			},
 		})
+        vim.lsp.config("bashls", {
+          cmd = { "bash-language-server", "start" },
+          filetypes = { "bash", "sh" },
+        })
+        vim.lsp.enable("bashls")
 
         -- FIXME original rust setup
 		-- Add this alongside your other LSP server configurations
