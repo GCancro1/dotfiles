@@ -4,7 +4,7 @@
 -- Change this single value to scale ALL animation speeds.
 --   1 = normal, 2 = fast, 3 = faster, 4 = ultra fast
 -- ══════════════════════════════════════════════════════════════════
-local ANIM_SPEED_MULT = 3
+local ANIM_SPEED_MULT = 6
 
 -- Base speeds (at 1x multiplier) — these are the "normal" speeds
 -- Order: layersIn, layersOut, fadeLayers, windowsIn, windowsOut,
@@ -17,7 +17,7 @@ local BASE_SPEEDS = {
   windowsOut     = 4,
   windowsMove    = 6,
   workspaces     = 6,
-  specialWorkspace = 4,
+  specialWorkspace = 6,
   fade           = 6,
   fadeDim        = 6,
   border         = 6,
