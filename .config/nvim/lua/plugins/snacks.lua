@@ -339,5 +339,16 @@ return {
 			end,
 			desc = "snacks terminal",
 		},
+		{
+
+			"<leader>rl",
+			function()
+				local term = Snacks.terminal.get()
+				if term then
+					vim.api.nvim_chan_send(vim.bo[term.buf].channel, "n\n")
+				end
+			end,
+			desc = "next rustling",
+		},
 	},
 }

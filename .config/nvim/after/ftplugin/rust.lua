@@ -5,4 +5,4 @@ end, { desc = "Run current Rust file" })
 
 -- FIXME turn off diagnostics for now
 vim.diagnostic.config({ underline = false })
-vim.diagnostic.enable(false )
+vim.diagnostic.enable(false)
