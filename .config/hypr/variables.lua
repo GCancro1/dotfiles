@@ -7,7 +7,7 @@ local M = {}
 M.terminal = "kitty"
 M.browser = "zen-browser"
 M.editor = "nvim"
-M.fileExplorer = "dolphin"
+M.fileExplorer = "thunar"
 
 -- Touchpad
 M.touchpadDisableTyping = true
