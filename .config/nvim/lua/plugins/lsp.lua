@@ -51,6 +51,7 @@ return {
 						library = {
 							"~/.local/share/nvim/lazy/love2d/library/",
 							"/usr/share/lua/5.5",
+							"~/aoc26-lua/lua_utils/src/base",
 						},
 					},
 				},
