@@ -6,7 +6,7 @@ return {
 		"3rd/image.nvim",
 	},
 	keys = {
-		{ "-", "<CMD>Oil<CR>", desc = "Open current directory" },
+		-- { "-", "<CMD>Oil<CR>", desc = "Open current directory" },
 		{
 			-- TODO this is not using the :h of the local file dir
 			"<leader>n",
@@ -32,6 +32,7 @@ return {
 		require("oil").setup({
 			columns = {},
 			default_file_explorer = false,
+            -- skip_confirm_for_simple_edits = true, issuse here 
 			keymaps = {
 				["q"] = "actions.close",
 				["<C-h>"] = false,
