@@ -22,6 +22,9 @@ alias oc='opencode'
 alias bs='source ~/.bashrc'
 alias yt='mov-cli -s youtube'
 alias st='cd ~/dotfiles && stow --restow . && echo "stowed dotfiles" && cd -'
+alias pac='sudo pacman -S '
+alias pas='wl-paste > '
+alias cop='wl-copy < '
 # ==================================================
 # PATH Management
 # ==================================================
