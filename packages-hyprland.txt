@@ -61,6 +61,11 @@ trash-cli
 # --- Color Picker ---
 hyprpicker
 
+# --- Dictation ---
+wtype
+libnotify
+vulkan-icd-loader
+
 # --- Fonts ---
 ttf-terminus-nerd
 noto-fonts
@@ -71,3 +76,4 @@ woff2-font-awesome
 app2unit
 nwg-look
 nwg-displays
+voxtype-bin

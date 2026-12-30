@@ -141,7 +141,7 @@ hl.dispatch(hl.dsp.exec_cmd("hyprctl dispatch resizeactive exact 55% 70%"))
 hl.dispatch(hl.dsp.window.center())
 end, { repeating = true })
 hl.bind(vars.kbWindowPip .. " + Backslash", hl.dsp.exec_cmd("caelestia resizer pip"))
-hl.bind(vars.kbPinWindow .. " + P", hl.dsp.window.pin())
+hl.bind("SUPER + ALT + P", hl.dsp.window.pin())
 hl.bind(vars.kbWindowFullscreen .. " + F", hl.dsp.window.fullscreen({ mode = "maximized" }))
 hl.bind(vars.kbWindowBorderedFullscreen .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 hl.bind(vars.kbToggleWindowFloating .. " + Space", hl.dsp.window.float({ action = "toggle" }))
@@ -187,6 +187,9 @@ hl.bind("CTRL + SHIFT + ALT + V", hl.dsp.exec_cmd("sleep 0.5s && ydotool type -d
 
 -- Previous workspace
 hl.bind("SUPER + Tab", hl.dsp.focus({ workspace = "previous" }))
+
+-- Dictation (Voxtype): press SUPER+P to start recording, press again to stop & type
+hl.bind("SUPER + P", hl.dsp.exec_cmd("voxtype record toggle"))
 
 hl.bind("SUPER + f12", hl.dsp.exec_cmd("~/dotfiles/scripts/toggle_headphones.sh"), { locked = true })
 -- Testing

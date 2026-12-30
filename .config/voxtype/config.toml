@@ -1,0 +1,99 @@
+# Voxtype system-wide dictation
+# Installed by ~/dotfiles/scripts/setup_dictation.sh
+# Docs: https://voxtype.io/docs/configuration/
+
+state_file = "auto"
+
+# Local, offline speech-to-text.
+# Cohere Transcribe 2.0 Q8_0 on Vulkan: #1 Open ASR Leaderboard, 14 languages,
+# punctuation/casing/ITN built in.
+engine = "cohere"
+
+[cohere]
+model = "cohere-transcribe-2.0-Q8_0.gguf"
+language = "en"
+transcript_mode = "clean"
+gguf_backend = "vulkan"
+on_demand_loading = false
+
+# Fallback option worth benchmarking with `voxtype setup calibrate`:
+# switch engine = "parakeet" and download parakeet-ultra-Q8_0.gguf.
+[parakeet]
+model = "parakeet-ultra-Q8_0.gguf"
+gguf_backend = "vulkan"
+on_demand_loading = false
+
+# Uncomment to pin a specific Vulkan device (see `vulkaninfo --summary`):
+# [inference]
+# device = "vulkan:0"
+
+[hotkey]
+# Hyprland owns the hotkey: SUPER+P -> `voxtype record toggle`.
+enabled = false
+
+[audio]
+device = "default"
+sample_rate = 16000
+max_duration_secs = 120
+# Keep recording briefly after release so the last word is not clipped.
+stop_tail_ms = 300
+
+[audio.feedback]
+enabled = true
+theme = "subtle"
+volume = 0.5
+
+[output]
+mode = "type"
+return_to_start_window = true
+fallback_to_clipboard = true
+
+[output.notification]
+on_recording_start = true
+on_recording_stop = false
+on_transcription = true
+on_no_speech = true
+
+[text]
+language = "en"
+spoken_punctuation = true
+filter_filler_words = true
+repair_sentence_breaks = true
+format_numbers = true
+lard_disfluency = true
+# Off by default: can occasionally delete words you meant to keep.
+# collapse_restarts = true
+
+# Common words / jargon: canonical spellings. Voxtype also fixes unambiguous
+# phonetic near-matches to these terms and forces the configured casing.
+[vocabulary]
+terms = [
+  "Hyprland",
+  "Voxtype",
+  "PipeWire",
+  "OpenCode",
+  "Caelestia",
+  "Wayland",
+  "Neovim",
+  "tmux",
+  "kitty",
+  "systemd",
+  "dotfiles",
+  "stow",
+  "yay",
+  "pacman",
+  "Arch Linux",
+]
+# Optional larger list kept outside this file (JSON array of strings):
+# terms_file = "~/.config/voxtype/vocabulary.json"
+
+# "Variables": exact spoken phrase -> replacement, applied after transcription.
+# Case-insensitive, whole-word matches. Good for misheard names, snippets, paths.
+[text.replacements]
+"open code" = "opencode"
+"hyper land" = "Hyprland"
+"pipe wire" = "PipeWire"
+"voice type" = "voxtype"
+# "super p" = "SUPER+P"
+# "my dotfiles" = "~/dotfiles"
+# "my email" = "you@example.com"

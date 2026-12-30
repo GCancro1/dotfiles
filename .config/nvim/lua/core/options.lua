@@ -19,6 +19,7 @@ vim.opt.shiftwidth = 4
 vim.opt.smartindent = true
 vim.opt.expandtab = true
 vim.opt.wrap = true
+vim.opt.linebreak = true
 -- vim.opt.wrapmargin = 0 -- init.lua wins over oldbinds' 160
 vim.opt.termguicolors = true
 vim.opt.scrolloff = 6

@@ -1,0 +1,24 @@
+[Unit]
+Description=Voxtype push-to-talk voice-to-text daemon
+Documentation=https://voxtype.io
+PartOf=graphical-session.target
+After=graphical-session.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/voxtype daemon
+Restart=on-failure
+RestartSec=1
+RestartSteps=5
+RestartMaxDelaySec=30
+RuntimeDirectory=voxtype
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=restart
+UMask=0077
+LimitRTPRIO=0
+Environment=XDG_RUNTIME_DIR=%t
+Environment=DISABLE_RTKIT=1
+
+[Install]
+WantedBy=graphical-session.target

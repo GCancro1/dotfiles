@@ -10,7 +10,8 @@
     "sidebar": "hide",
     "scrollbar": false,
     "thinking": "show",
-    "permissions": "autoaccept"
+    "permissions": "autoaccept",
+    "new_location": "launch"
   },
   "animations": true
 }
