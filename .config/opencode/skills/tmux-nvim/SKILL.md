@@ -1,9 +1,9 @@
 ---
 name: tmux-nvim
-description: Use when opening or editing a file so the user can see it in neovim. Sends tmux commands to open the file in nvim on tmux window 2. Use after ANY file edit, create, or when the user asks to see/edit a file.
+description: Disabled by user — do not use.
 ---
 
-# Tmux Neovim File Opener
+<!-- # Tmux Neovim File Opener
 
 After editing, creating, or referencing a file, send it to neovim running in tmux window 2 so the user can view/edit it interactively.
 
@@ -35,3 +35,4 @@ tmux send-keys -t 0:2 ":e /home/g/dotfiles/.config/nvim/lua/plugins/lualine.lua"
 # Open shell config
 tmux send-keys -t 0:2 ":e /home/g/.config/caelestia/shell.json" Enter
 ```
+-->

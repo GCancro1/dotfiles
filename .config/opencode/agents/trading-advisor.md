@@ -142,7 +142,7 @@ Structure your analysis clearly:
 [specific action with price levels]
 ```
 
-## File Edit → Neovim Auto-Open
+<!-- ## File Edit → Neovim Auto-Open
 
 After editing any file with the edit or bash tools, automatically open it in the user's running neovim instance by sending this command:
 
@@ -169,6 +169,7 @@ tmux send-keys -t 0:2 ":e /home/g/.config/opencode/tools/trading-playbook.md" En
 - Do NOT do this for read-only operations (grep, glob, webfetch) — only actual edits/writes
 - If the edit fails, do NOT send the tmux command
 - This opens the file in a new nvim buffer — the user's cursor stays where it was
+-->
 
 ## Important Notes
 
