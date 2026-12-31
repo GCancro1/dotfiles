@@ -190,6 +190,8 @@ hl.bind("SUPER + Tab", hl.dsp.focus({ workspace = "previous" }))
 
 -- Dictation (Voxtype): press SUPER+P to start recording, press again to stop & type
 hl.bind("SUPER + P", hl.dsp.exec_cmd("voxtype record toggle"))
+-- Teach corrections: fix the typed text, select the corrected phrase, press SUPER+SHIFT+P
+hl.bind("SUPER + SHIFT + P", hl.dsp.exec_cmd("voxtype learn --from-selection"))
 
 hl.bind("SUPER + f12", hl.dsp.exec_cmd("~/dotfiles/scripts/toggle_headphones.sh"), { locked = true })
 -- Testing

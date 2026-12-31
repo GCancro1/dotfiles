@@ -34,9 +34,11 @@ enabled = false
 [audio]
 device = "default"
 sample_rate = 16000
-max_duration_secs = 120
+max_duration_secs = 180
 # Keep recording briefly after release so the last word is not clipped.
 stop_tail_ms = 300
+# Pause playing media (MPRIS) while recording, resume when recording stops.
+pause_media = true
 
 [audio.feedback]
 enabled = true
@@ -47,6 +49,8 @@ volume = 0.5
 mode = "type"
 return_to_start_window = true
 fallback_to_clipboard = true
+# Newlines as Shift+Enter (safer in chat/agent prompts; Enter still submits)
+shift_enter_newlines = true
 
 [output.notification]
 on_recording_start = true
@@ -60,6 +64,8 @@ spoken_punctuation = true
 filter_filler_words = true
 repair_sentence_breaks = true
 format_numbers = true
+# Say "submit" at the end of a dictation to press Enter after typing
+smart_auto_submit = true
 lard_disfluency = true
 # Off by default: can occasionally delete words you meant to keep.
 # collapse_restarts = true
@@ -84,6 +90,25 @@ terms = [
   "pacman",
   "Arch Linux",
 ]
+
+[osd]
+enabled = true
+frontend = "auto"
+style = "shell-line"
+layout = "pill"
+card_scale = 1.0
+position = "bottom-right"
+width_px = 400
+height_px = 48
+margin_px = 24
+top_margin = 0.9
+opacity = 1.0
+waveform_window_secs = 4.0
+peak_decay_db_per_sec = 6.0
+waveform_gain = 8.0
+
+[status]
+icon_theme = "nerd-font"
 # Optional larger list kept outside this file (JSON array of strings):
 # terms_file = "~/.config/voxtype/vocabulary.json"
 
